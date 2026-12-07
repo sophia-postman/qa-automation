@@ -1,0 +1,228 @@
+{
+  "info": {
+    "_postman_id": "fbf0e493-e32d-479f-ac4c-e54c97d01d93",
+    "name": "Account API - Test Suite",
+    "description": "API to create and manage account data. The API defines basic CRUD (create, read, update, delete) operations for customers.\n\nKey features:\n\n- Add account\n- Get account\n- Update account\n- Delete account\n- Get all accounts\n    \n\n<img src=\"https://voyager.postman.com/illustration/privacy-policy-postman-illustration.svg\" width=\"256\" height=\"207\">",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Accounts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Response status code is 200\", function () {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response content type is application/json\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "",
+              "pm.test(\"Response has required fields\", function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    pm.expect(responseData).to.be.an('array').that.is.not.empty;",
+              "    ",
+              "    responseData.forEach(function(account) {",
+              "        pm.expect(account.accountID).to.exist.and.to.be.a('string');",
+              "        pm.expect(account.first_name).to.exist.and.to.be.a('string');",
+              "        pm.expect(account.last_name).to.exist.and.to.be.a('string');",
+              "        pm.expect(account.email).to.exist.and.to.be.a('string');",
+              "    });",
+              "});",
+              "",
+              "",
+              "pm.test(\"Validate that the response contains at most 25 account records\", function () {",
+              "    const responseData = pm.response.json();",
+              "    ",
+              "    pm.expect(responseData).to.be.an('array');",
+              "    pm.expect(responseData).to.have.lengthOf.at.most(25);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "id": "e2f0b966-1b86-4110-a06b-175093bc3f02"
+          }
+        }
+      ],
+      "id": "ed14c766-7da0-45f8-b382-f0a5558dfa66",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/v1/accounts?query=doe&limit=25",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "doe",
+              "description": "Optional parameter to filter the results by the specified last name."
+            },
+            {
+              "key": "limit",
+              "value": "25",
+              "description": "Optional parameter to limit the maximum number of results returned by the API."
+            }
+          ]
+        },
+        "description": "Retrieves all account records and all their details. It has optional filters that allows the account list to be filtered by last name and limit the number of results."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "id": "d4938983-e82d-4152-a118-a90126089e61"
+          }
+        }
+      ],
+      "id": "4d065063-f63c-46e7-960a-c5016a7a79d2",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\"first_name\": \"Jonathan\",\n\"email\": \"johnathan@doe.com\"\n}\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url}}/v1/accounts/:accountID",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts",
+            ":accountID"
+          ],
+          "variable": [
+            {
+              "id": "52594784-8fc7-4837-9d90-5fc8fd283382",
+              "key": "accountID",
+              "value": "{{accountID}}"
+            }
+          ]
+        },
+        "description": "Updates the details of the specified account. You can send only the properties and values that must be updated."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Account",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 204\", function () {",
+              "    pm.response.to.have.status(204);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "id": "2904034f-cfb0-48e8-a14a-7769437354ad"
+          }
+        }
+      ],
+      "id": "de2bb897-eb10-462b-bf58-1fd0b3a2917b",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/v1/accounts/:accountID",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "v1",
+            "accounts",
+            ":accountID"
+          ],
+          "variable": [
+            {
+              "id": "41d2f3e7-c8db-48ce-a1fc-787a0e15fd30",
+              "key": "accountID",
+              "value": "{{accountID}}"
+            }
+          ]
+        },
+        "description": "Deletes a single account and all of their details by the customer's UUID."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "2fecd10a-6a69-441d-b66d-def57a7b7596"
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ],
+        "id": "efcf914f-a02f-4b76-bb10-e6cefd3d6219"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "accountID",
+      "value": "c773b910-c1f8-47e5-8a4d-895b7fa9fd59"
+    }
+  ]
+}
