@@ -1,0 +1,19 @@
+{
+  "workspace": {
+    "id": "0556429c-a921-444b-b64a-90e5d4b31f26"
+  },
+  "entities": {
+    "collections": [
+      "../postman/collections/Messaging API - Simple Prototype_60738156-68746d4c-f099-48dd-ad72-ba18a1bf9dd5.postman_collection.json",
+      "../postman/collections/Account API - Simple Prototype_60738156-cb33a3aa-cd84-4962-9170-a6a53445bb43.postman_collection.json",
+      "../postman/collections/Account API - Test Suite_60738156-fbf0e493-e32d-479f-ac4c-e54c97d01d93.postman_collection.json"
+    ],
+    "environments": [
+      "../postman/environments/Dev Environment_60738156-ed64b7ba-261a-4941-aaf9-ccdf92de31fa.postman_environment.json",
+      "../postman/environments/mock1_60738156-a07aefbe-e441-4974-a901-d814e31c1347.postman_environment.json"
+    ],
+    "specs": [],
+    "flows": [],
+    "globals": []
+  }
+}
